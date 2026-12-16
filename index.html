@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>poofolio — personal portfolio</title>
+<style>
+:root{--bg:#f7f7f5;--ink:#171717;--muted:#777772;--line:#deded9;--soft:#ecece8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(247,247,245,.94);backdrop-filter:blur(12px);z-index:4}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:1.2rem;font-weight:850;letter-spacing:-.08em}
+.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);background:transparent;border-radius:99px;padding:10px 14px;font-size:.8rem}.tool.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.tabs{display:flex;gap:6px;padding:0 0 16px;overflow:auto}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 17px;border-radius:99px;white-space:nowrap;font-size:.88rem}.tab.active{background:var(--ink);color:white}
+main{min-height:72vh}.hero{padding:100px 0 78px}.eyebrow,.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:650}
+h1{font-size:clamp(4rem,10vw,8rem);line-height:.9;letter-spacing:-.095em;font-weight:650;margin:25px 0}.hero p{max-width:480px;color:#555;font-size:1.05rem;line-height:1.7}
+.panel{display:none;padding:66px 0 110px;border-top:1px solid var(--line)}.panel.active{display:block}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:42px}h2{font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.08em;font-weight:600;margin:0}.index{font-size:.75rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px}.lead{font-size:clamp(1.4rem,2.6vw,2.15rem);line-height:1.38;letter-spacing:-.045em;margin:0}.muted{color:#999}
+.info{border-top:1px solid var(--line)}.rowline{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.9rem}.rowline span{color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{min-width:0}.visual{background:var(--soft);min-height:270px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual img{width:100%;height:100%;min-height:270px;object-fit:cover;position:absolute;inset:0}.visual .placeholder{font-size:4rem;letter-spacing:-.1em;font-weight:800;color:#888}.cardmeta{display:flex;justify-content:space-between;gap:12px;padding:14px 0 24px}.cardmeta strong{font-weight:600}.cardmeta span{font-size:.8rem;color:var(--muted)}
+.stack{border-top:1px solid var(--line)}.item{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:170px 1fr;gap:25px}.item .date{font-size:.82rem;color:var(--muted)}.item h3{font-size:1.12rem;margin:0 0 7px}.item p{color:#666;line-height:1.6;margin:0}
+.goalgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.goal{border:1px solid var(--line);padding:25px;min-height:180px}.goal b{font-size:2rem;letter-spacing:-.06em}.goal h3{margin:24px 0 8px}.goal p{margin:0;color:#666;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.8rem}.foot{display:flex;justify-content:space-between;gap:20px}
+.edit-note{display:none;background:#efeee9;border:1px solid var(--line);padding:12px 15px;margin:20px 0 0;font-size:.83rem;color:#555;line-height:1.5}.editing .edit-note{display:block}.editing [contenteditable="true"]{outline:1px dashed #999;outline-offset:5px;border-radius:3px}.editing .add-photo{display:inline-flex}.add-photo{display:none;border:1px solid var(--line);background:transparent;padding:9px 12px;border-radius:99px;font-size:.78rem;margin:12px 0}.editing .add-text{display:inline-flex}.add-text{display:none}
+.photo-slot{position:relative}.photo-slot input{display:none}
+@media(max-width:700px){.wrap{width:calc(100% - 34px)}.top{height:68px}.hero{padding:82px 0 65px}.panel{padding:52px 0 80px}.grid{grid-template-columns:1fr;gap:35px}.cards{grid-template-columns:1fr}.visual,.visual img{min-height:230px}.item{grid-template-columns:1fr;gap:8px}.goalgrid{grid-template-columns:1fr}.heading{align-items:flex-start}.tools .tool{padding:9px 11px}.tabs{padding-bottom:12px}}
+@media print{header,.tools,.tabs,.edit-note,.add-photo,.add-text,footer{display:none!important}.panel{display:block!important;page-break-inside:avoid}.hero{padding:30px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#" onclick="showTab('home');return false">poofolio.</a>
+   <div class="tools">
+    <button class="tool" id="editBtn" type="button">Edit website</button>
+    <button class="tool dark" id="saveBtn" type="button" hidden>Download updated site</button>
+   </div>
+  </div>
+  <nav class="tabs" aria-label="Portfolio sections">
+   <button class="tab active" data-tab="home">Home</button>
+   <button class="tab" data-tab="about">About me</button>
+   <button class="tab" data-tab="resume">Resume</button>
+   <button class="tab" data-tab="projects">Projects</button>
+   <button class="tab" data-tab="goals">Goals</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="siteContent">
+ <section class="hero panel active" id="home">
+  <div class="eyebrow">PERSONAL PORTFOLIO · 2026</div>
+  <h1 contenteditable="false">Ideas into<br><span class="muted">something</span><br>real.</h1>
+  <p contenteditable="false">Hi, I’m <strong>Your Name</strong>. Welcome to my portfolio — a place to share what I’m learning, what I’m creating, and where I hope to go next.</p>
+ </section>
+
+ <section class="panel" id="about">
+  <div class="heading"><h2>About me</h2><span class="index">01 / INTRODUCTION</span></div>
+  <div class="grid">
+   <div>
+    <p class="lead" contenteditable="false">I’m a curious and creative person who enjoys <span class="muted">learning new things, exploring ideas, and making things that matter.</span> This is where I share a little about who I am.</p>
+    <div class="photo-slot">
+     <button class="add-photo" type="button">＋ Add a photo</button>
+     <input type="file" accept="image/*">
+     <div class="visual" style="margin-top:18px"><span class="placeholder">you.</span></div>
+    </div>
+   </div>
+   <div class="info">
+    <div class="rowline"><span>Name</span><strong contenteditable="false">Your Name</strong></div>
+    <div class="rowline"><span>Based in</span><strong contenteditable="false">Your City</strong></div>
+    <div class="rowline"><span>Interests</span><strong contenteditable="false">Design · Art · Technology</strong></div>
+    <div class="rowline"><span>Currently</span><strong contenteditable="false">Learning & creating</strong></div>
+    <p contenteditable="false" style="color:#666;line-height:1.7;margin-top:28px">Add a few sentences about your interests, experiences, personality, or what inspires you.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="resume">
+  <div class="heading"><h2>Resume</h2><span class="index">02 / EXPERIENCE</span></div>
+  <p class="lead" contenteditable="false" style="max-width:700px;margin-bottom:42px">A snapshot of my education, experience, skills, and the things I’m proud to have worked on.</p>
+  <div class="stack">
+   <div class="item"><div class="date" contenteditable="false">2023 — PRESENT</div><div><h3 contenteditable="false">Education / School</h3><p contenteditable="false">Add your school, classes, activities, awards, or academic highlights here.</p></div></div>
+   <div class="item"><div class="date" contenteditable="false">2024 — PRESENT</div><div><h3 contenteditable="false">Experience / Activity</h3><p contenteditable="false">Describe a job, volunteer role, club, team, or responsibility and what you learned.</p></div></div>
+   <div class="item"><div class="date" contenteditable="false">SKILLS</div><div><h3 contenteditable="false">Things I can do</h3><p contenteditable="false">Writing · Communication · Teamwork · Creativity · Organization</p></div></div>
+  </div>
+  <button class="tool add-text" type="button" data-add="resume">＋ Add resume entry</button>
+ </section>
+
+ <section class="panel" id="projects">
+  <div class="heading"><h2>Projects</h2><span class="index">03 / SELECTED WORK</span></div>
+  <p class="lead" contenteditable="false" style="max-width:700px;margin-bottom:38px">A collection of projects, experiments, and ideas I’ve brought to life.</p>
+  <div class="cards" id="projectCards">
+   <article class="card"><div class="photo-slot"><button class="add-photo">＋ Add a photo</button><input type="file" accept="image/*"><div class="visual"><span class="placeholder">01—</span></div></div><div class="cardmeta"><strong contenteditable="false">Project title one</strong><span contenteditable="false">Category · 2026</span></div><p contenteditable="false" style="font-size:.88rem;color:#666;line-height:1.6;margin:0 0 24px">Write a short description of this project and what you contributed.</p></article>
+   <article class="card"><div class="photo-slot"><button class="add-photo">＋ Add a photo</button><input type="file" accept="image/*"><div class="visual"><span class="placeholder">02—</span></div></div><div class="cardmeta"><strong contenteditable="false">Project title two</strong><span contenteditable="false">Category · 2026</span></div><p contenteditable="false" style="font-size:.88rem;color:#666;line-height:1.6;margin:0 0 24px">Write a short description of this project and what you contributed.</p></article>
+  </div>
+  <button class="tool add-text" type="button" id="addProject">＋ Add project</button>
+ </section>
+
+ <section class="panel" id="goals">
+  <div class="heading"><h2>Goals</h2><span class="index">04 / WHAT’S NEXT</span></div>
+  <p class="lead" contenteditable="false" style="max-width:720px;margin-bottom:38px">A few things I’m working toward — big ambitions, small steps, and everything in between.</p>
+  <div class="goalgrid" id="goalGrid">
+   <article class="goal"><b>01</b><h3 contenteditable="false">Learn something new</h3><p contenteditable="false">Describe a skill or subject you want to explore.</p></article>
+   <article class="goal"><b>02</b><h3 contenteditable="false">Make an impact</h3><p contenteditable="false">Share a goal you have for your community or the world.</p></article>
+   <article class="goal"><b>03</b><h3 contenteditable="false">Create more</h3><p contenteditable="false">What would you love to build, design, or try?</p></article>
+   <article class="goal"><b>04</b><h3 contenteditable="false">Keep growing</h3><p contenteditable="false">Add a personal, academic, or career goal.</p></article>
+  </div>
+  <button class="tool add-text" type="button" id="addGoal">＋ Add a goal</button>
+ </section>
+ <div class="edit-note" id="editNote">Edit mode is on. Click any text to change it. Use “＋ Add a photo” to choose an image from your device. When you're finished, choose “Download updated site” and replace your old index.html with the downloaded file before publishing. Photos are embedded in the downloaded file.</div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> poofolio.</span><span>Made with intention.</span></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+let editing=false;
+const editBtn=document.getElementById('editBtn'),saveBtn=document.getElementById('saveBtn');
+function setEditing(on){
+ editing=on;document.body.classList.toggle('editing',on);
+ document.querySelectorAll('#siteContent [contenteditable]').forEach(el=>el.contentEditable=String(on));
+ editBtn.textContent=on?'Finish editing':'Edit website';
+ saveBtn.hidden=!on;
+}
+editBtn.addEventListener('click',()=>setEditing(!editing));
+document.querySelectorAll('.add-photo').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.querySelector('input').click()));
+document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',()=>{
+ const file=input.files&&input.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}
+ const reader=new FileReader();reader.onload=()=>{const visual=input.parentElement.querySelector('.visual');visual.innerHTML='';const img=document.createElement('img');img.src=reader.result;img.alt='Portfolio image';visual.appendChild(img);};reader.readAsDataURL(file);
+}));
+function addResumeEntry(){
+ const stack=document.querySelector('#resume .stack'),node=document.createElement('div');node.className='item';
+ node.innerHTML='<div class="date" contenteditable="true">DATE / YEAR</div><div><h3 contenteditable="true">New experience or activity</h3><p contenteditable="true">Add a description here.</p></div>';stack.appendChild(node);
+}
+document.querySelector('[data-add="resume"]').addEventListener('click',addResumeEntry);
+document.getElementById('addProject').addEventListener('click',()=>{
+ const n=document.querySelector('#projectCards .card').cloneNode(true);
+ n.querySelectorAll('[contenteditable]').forEach(el=>{el.textContent=el.tagName==='STRONG'?'New project':'Add category or description';});
+ n.querySelector('.visual').innerHTML='<span class="placeholder">NEW</span>';
+ n.querySelector('input').value='';
+ n.querySelector('.add-photo').addEventListener('click',()=>n.querySelector('input').click());
+ n.querySelector('input').addEventListener('change',function(){const f=this.files&&this.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const v=n.querySelector('.visual');v.innerHTML='';const im=document.createElement('img');im.src=r.result;im.alt='Project image';v.appendChild(im)};r.readAsDataURL(f)});
+ document.getElementById('projectCards').appendChild(n);
+});
+document.getElementById('addGoal').addEventListener('click',()=>{
+ const count=document.querySelectorAll('#goalGrid .goal').length+1,n=document.createElement('article');n.className='goal';
+ n.innerHTML='<b>'+String(count).padStart(2,'0')+'</b><h3 contenteditable="true">New goal</h3><p contenteditable="true">Describe your goal here.</p>';document.getElementById('goalGrid').appendChild(n);
+});
+function exportSite(){
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+ clone.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ clone.querySelector('#home').classList.add('active');
+ clone.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab==='home'));
+ clone.querySelectorAll('.add-photo,.add-text,.edit-note').forEach(el=>el.remove());
+ clone.querySelectorAll('.photo-slot input').forEach(el=>el.remove());
+ clone.querySelector('#saveBtn').remove();
+ clone.querySelector('#editBtn').textContent='Edit website';
+ clone.querySelector('body').classList.remove('editing');
+ const doc='<!doctype html>\n'+clone.outerHTML;
+ const blob=new Blob([doc],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+saveBtn.addEventListener('click',exportSite);
+</script>
+</body>
+</html>
